@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="تصویر به‌زودی جایگزین می‌شود">
+  <defs>
+    <pattern id="stars" width="96" height="96" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#EADFCD" stroke-width="1" opacity=".28">
+        <path d="M48 10 L56 32 L78 24 L70 46 L90 48 L70 56 L78 78 L56 70 L48 90 L40 70 L18 78 L26 56 L6 48 L26 40 L18 24 L40 32 Z" transform="translate(0 -2)"/>
+      </g>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F5C5A"/>
+      <stop offset="1" stop-color="#083B3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#stars)"/>
+  <rect x="34" y="34" width="732" height="532" rx="26" fill="none" stroke="#C9A46A" stroke-width="2" opacity=".55"/>
+  <g transform="translate(400 282)">
+    <circle r="84" fill="none" stroke="#EADFCD" stroke-width="2.5" opacity=".85"/>
+    <circle r="62" fill="none" stroke="#C9A46A" stroke-width="1.5" opacity=".8"/>
+    <path d="M-20 -10 C-20 -32 20 -32 20 -10 C20 12 -20 12 -20 -10 Z" fill="#D2743F" opacity=".9"/>
+    <path d="M0 -30 C0 -48 18 -54 30 -48" fill="none" stroke="#EADFCD" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-38 32 H38" stroke="#EADFCD" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <text x="400" y="430" text-anchor="middle" fill="#F7F2E8" font-family="Tahoma, sans-serif" font-size="28" letter-spacing="1">تصویر این غذا به‌زودی جایگزین می‌شود</text>
+  <text x="400" y="476" text-anchor="middle" fill="#EADFCD" font-family="Tahoma, sans-serif" font-size="16" opacity=".72">خانه نارنج · منوی دیجیتال</text>
+</svg>

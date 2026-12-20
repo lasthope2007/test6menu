@@ -1,0 +1,20 @@
+{
+  "name": "آب انار طبیعی",
+  "slug": "pomegranate-juice",
+  "category": "drinks",
+  "description": "آب انار طبیعی و تازه، بدون شکر افزوده؛ ترش و شیرین و سرشار از طراوت.",
+  "fullDescription": "آب انار طبیعی ما از انارهای تازه گرفته می‌شود و بدون شکر یا رنگ افزوده سرو می‌شود. طعم ترش و شیرین آن، همراهی خوش‌رنگ و طراوت‌بخش برای غذاهای ایرانی است.",
+  "price": 130000,
+  "image": "/assets/images/foods/pomegranate-juice-1200.webp",
+  "ingredients": [
+    "انار تازه"
+  ],
+  "badge": "",
+  "available": true,
+  "featured": false,
+  "order": 5,
+  "dietary": [
+    "گیاهی",
+    "بدون گلوتن"
+  ]
+}

@@ -1,0 +1,380 @@
+# Pages CMS configuration for KHANEH NARENJ
+# Official documentation: https://pagescms.org/docs/
+# Connect the repository at https://app.pagescms.org/ (see README.md, section 7).
+#
+# Every save in Pages CMS commits to the main branch. The GitHub Actions
+# workflow at .github/workflows/deploy.yml then rebuilds content/bundle.json
+# and publishes the site to GitHub Pages.
+
+media:
+  - name: foods
+    label: تصاویر غذاها و نوشیدنی‌ها
+    input: assets/images/foods
+    output: /assets/images/foods
+    extensions: [webp, jpg, jpeg, png, avif]
+    rename: random
+  - name: gallery
+    label: تصاویر گالری
+    input: assets/images/gallery
+    output: /assets/images/gallery
+    extensions: [webp, jpg, jpeg, png, avif]
+    rename: random
+  - name: branding
+    label: تصاویر اصلی برند (هیرو و داستان)
+    input: assets/images/brand
+    output: /assets/images/brand
+    extensions: [webp, jpg, jpeg, png, avif]
+    rename: random
+  - name: logo
+    label: لوگو و نشان برند
+    input: assets/images/logo
+    output: /assets/images/logo
+    extensions: [svg, webp, png, jpg, jpeg]
+    rename: random
+
+content:
+  # ------------------------------------------------------------------------
+  # Restaurant settings (single file)
+  # ------------------------------------------------------------------------
+  - name: settings
+    label: تنظیمات رستوران
+    type: file
+    path: content/settings.json
+    fields:
+      - name: brandName
+        label: نام فارسی رستوران
+        type: string
+        required: true
+      - name: brandNameEn
+        label: نام انگلیسی رستوران
+        type: string
+        required: true
+      - name: tagline
+        label: شعار رستوران
+        type: string
+        required: true
+      - name: heroEyebrow
+        label: عبارت کوچک بالای عنوان هیرو
+        type: string
+      - name: shortDescription
+        label: معرفی کوتاه (متن هیرو و توضیحات سایت)
+        type: text
+        required: true
+      - name: storyEyebrow
+        label: عبارت کوچک بخش داستان
+        type: string
+      - name: storyTitle
+        label: عنوان بخش داستان
+        type: string
+      - name: storyText
+        label: متن داستان رستوران
+        type: text
+        description: "برای ایجاد پاراگراف جدید، یک خط خالی بین دو پاراگراف بگذارید."
+      - name: storyStats
+        label: آمار و ویژگی‌های کوتاه (بخش داستان)
+        type: object
+        list:
+          collapsible: true
+          summary: "{value} — {label}"
+        fields:
+          - name: value
+            label: مقدار (مثلاً ۳۴)
+            type: string
+            required: true
+          - name: label
+            label: برچسب (مثلاً غذای دست‌ساز)
+            type: string
+            required: true
+      - name: logo
+        label: لوگوی رستوران
+        type: image
+        required: true
+        options:
+          media: logo
+        description: "برای بهترین نتیجه از یک فایل مربع یا SVG با پس‌زمینهٔ شفاف استفاده کنید."
+      - name: heroImage
+        label: تصویر اصلی هیرو
+        type: image
+        required: true
+        options:
+          media: branding
+        description: "تصویر افقی با نسبت حدود ۱۶:۹ و عرض حداقل ۱۶۰۰ پیکسل بارگذاری کنید."
+      - name: storyImage
+        label: تصویر بخش داستان
+        type: image
+        options:
+          media: branding
+        description: "تصویر افقی یا مربع با عرض حداقل ۱۲۰۰ پیکسل مناسب است."
+      - name: address
+        label: نشانی رستوران
+        type: text
+      - name: phone
+        label: شمارهٔ تماس (همان‌طور که نمایش داده می‌شود)
+        type: string
+      - name: phoneLink
+        label: شمارهٔ تماس برای لینک تماس (فقط رقم و +)
+        type: string
+      - name: openingHours
+        label: ساعات کاری
+        type: object
+        list:
+          collapsible: true
+          summary: "{days}: {hours}"
+        fields:
+          - name: days
+            label: روزها
+            type: string
+            required: true
+          - name: hours
+            label: ساعت
+            type: string
+            required: true
+      - name: services
+        label: خدمات و امکانات رستوران
+        type: string
+        list: true
+      - name: socials
+        label: شبکه‌های اجتماعی
+        type: object
+        list:
+          collapsible: true
+          summary: "{label}"
+        fields:
+          - name: label
+            label: عنوان (مثلاً اینستاگرام)
+            type: string
+            required: true
+          - name: url
+            label: نشانی کامل (با https://)
+            type: string
+            required: true
+          - name: icon
+            label: آیکون
+            type: select
+            default: website
+            options:
+              values:
+                - name: instagram
+                  label: اینستاگرام
+                - name: telegram
+                  label: تلگرام
+                - name: whatsapp
+                  label: واتس‌اپ
+                - name: website
+                  label: وب‌سایت
+      - name: currency
+        label: واحد پول
+        type: string
+        required: true
+        default: تومان
+      - name: footerText
+        label: متن کوتاه فوتر
+        type: text
+        required: true
+      - name: menuNotice
+        label: یادداشت زیر منو (قیمت‌ها و تصاویر)
+        type: text
+      - name: demoNotice
+        label: یادداشت نمایشی بودن سایت
+        type: text
+      - name: copyright
+        label: متن حق نشر
+        type: string
+        required: true
+
+  # ------------------------------------------------------------------------
+  # Menu categories (collection: one JSON file per category)
+  # ------------------------------------------------------------------------
+  - name: categories
+    label: دسته‌بندی‌های منو
+    type: collection
+    path: content/categories
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    view:
+      fields: [name, nameEn, slug, order, visible]
+      primary: name
+      sort: [order, name]
+      search: [name, nameEn, slug]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: نام دسته‌بندی
+        type: string
+        required: true
+      - name: nameEn
+        label: نام انگلیسی (زیرعنوان تزیینی)
+        type: string
+      - name: slug
+        label: شناسهٔ یکتا (انگلیسی)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "فقط حروف کوچک انگلیسی، عدد و خط تیره؛ نمونه: `stews`. پس از ساخت دسته، این شناسه را تغییر ندهید."
+      - name: description
+        label: توضیح کوتاه دسته‌بندی
+        type: text
+        required: true
+      - name: order
+        label: ترتیب نمایش
+        type: number
+        required: true
+        default: 10
+        options:
+          min: 0
+      - name: visible
+        label: نمایش این دسته در سایت
+        type: boolean
+        default: true
+
+  # ------------------------------------------------------------------------
+  # Menu items (collection: one JSON file per dish)
+  # ------------------------------------------------------------------------
+  - name: menu
+    label: آیتم‌های منو
+    type: collection
+    path: content/menu
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    view:
+      fields: [name, category, price, available, order]
+      primary: name
+      sort: [order, name, price]
+      search: [name, description]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: نام غذا
+        type: string
+        required: true
+      - name: slug
+        label: شناسهٔ یکتا (انگلیسی)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "فقط حروف کوچک انگلیسی، عدد و خط تیره؛ نمونه: `chelo-koobideh`. نام فایل و نشانی اشتراک‌گذاری از همین شناسه ساخته می‌شود."
+      - name: category
+        label: دسته‌بندی
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: "{slug}"
+          label: "{name}"
+          search: name,slug
+        description: "دستهٔ موردنظر را از فهرست انتخاب کنید. برای ساخت دستهٔ جدید، ابتدا در «دسته‌بندی‌های منو» آن را بسازید."
+      - name: description
+        label: توضیح کوتاه (روی کارت غذا)
+        type: text
+        required: true
+      - name: fullDescription
+        label: توضیح کامل (پنجرهٔ جزئیات)
+        type: text
+        required: true
+      - name: price
+        label: قیمت (تومان، بدون جداکننده)
+        type: number
+        required: true
+        options:
+          min: 0
+        description: "فقط عدد وارد کنید؛ نمونه: `585000`. واحد پول از تنظیمات رستوران خوانده می‌شود."
+      - name: image
+        label: تصویر اصلی غذا
+        type: image
+        required: true
+        options:
+          media: foods
+        description: "تصویر با نسبت ۴:۳ و عرض حداقل ۱۲۰۰ پیکسل (WebP یا JPG) بهترین نتیجه را می‌دهد."
+      - name: ingredients
+        label: مواد اولیه
+        type: string
+        list: true
+      - name: badge
+        label: برچسب کارت (اختیاری)
+        type: string
+        description: "نمونه: «پیشنهاد سرآشپز»، «محبوب» یا «ویژه». خالی بگذارید تا برچسبی نمایش داده نشود."
+      - name: available
+        label: امروز موجود است
+        type: boolean
+        default: true
+        description: "اگر خاموش باشد، غذا با حالت «امروز موجود نیست» نمایش داده می‌شود و از منو حذف نمی‌شود."
+      - name: featured
+        label: نمایش در «پیشنهادهای سرآشپز»
+        type: boolean
+        default: false
+      - name: order
+        label: ترتیب نمایش در دسته
+        type: number
+        required: true
+        default: 10
+        options:
+          min: 0
+      - name: dietary
+        label: برچسب‌های رژیمی (چند گزینه‌ای)
+        type: select
+        options:
+          multiple: true
+          values:
+            - گیاهی
+            - بدون گلوتن
+            - حاوی لبنیات
+            - حاوی آجیل
+            - پروتئین بالا
+            - تند
+
+  # ------------------------------------------------------------------------
+  # Gallery (collection: one JSON file per photo)
+  # ------------------------------------------------------------------------
+  - name: gallery
+    label: گالری رستوران
+    type: collection
+    path: content/gallery
+    format: json
+    filename:
+      template: "{fields.slug}.json"
+      field: false
+    view:
+      fields: [caption, slug, order]
+      primary: caption
+      sort: [order, caption]
+      search: [caption, slug]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: slug
+        label: شناسهٔ یکتا (انگلیسی)
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        description: "فقط حروف کوچک انگلیسی، عدد و خط تیره؛ نمونه: `tea-time`."
+      - name: image
+        label: تصویر گالری
+        type: image
+        required: true
+        options:
+          media: gallery
+        description: "تصویر افقی با نسبت حدود ۳:۲ و عرض حداقل ۱۲۰۰ پیکسل بارگذاری کنید."
+      - name: caption
+        label: عنوان تصویر
+        type: string
+        required: true
+      - name: order
+        label: ترتیب نمایش
+        type: number
+        required: true
+        default: 10
+        options:
+          min: 0
+
+settings:
+  content:
+    merge: true

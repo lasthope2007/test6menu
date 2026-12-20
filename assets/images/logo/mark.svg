@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="نشان خانه نارنج">
+  <rect width="64" height="64" rx="17" fill="#0F5C5A"/>
+  <rect x="3.25" y="3.25" width="57.5" height="57.5" rx="14" fill="none" stroke="#C9A46A" stroke-opacity=".7" stroke-width="1"/>
+  <g transform="translate(32 32)">
+    <path d="M0 -22 L5.6 -10.6 L17.6 -17.6 L10.6 -5.6 L22 0 L10.6 5.6 L17.6 17.6 L5.6 10.6 L0 22 L-5.6 10.6 L-17.6 17.6 L-10.6 5.6 L-22 0 L-10.6 -5.6 L-17.6 -17.6 L-5.6 -10.6 Z" fill="none" stroke="#EADFCD" stroke-width="1.35" stroke-linejoin="round" opacity=".82"/>
+    <circle cx="0" cy="1.5" r="9" fill="#D2743F"/>
+    <path d="M0 -7.5 C-1.6 -11.4 -5 -12.6 -8 -11.6" fill="none" stroke="#F7F2E8" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M-.4 -7.5 C.9 -10.5 3.7 -11.8 6.6 -10.7" fill="none" stroke="#9BC2AE" stroke-width="1.25" stroke-linecap="round"/>
+    <path d="M8.7 1.5 C11.2 -.4 12.2 -3.5 11.6 -6.4" fill="none" stroke="#F7F2E8" stroke-width="1.15" stroke-linecap="round" opacity=".8"/>
+    <g fill="#F7F2E8" opacity=".58">
+      <circle cx="-3.2" cy=".6" r=".95"/>
+      <circle cx="3.2" cy=".6" r=".95"/>
+      <circle cx="0" cy="4.7" r=".95"/>
+    </g>
+  </g>
+</svg>

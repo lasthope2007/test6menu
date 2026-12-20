@@ -1,0 +1,8 @@
+{
+  "name": "پیش‌غذا",
+  "nameEn": "Appetizers",
+  "slug": "appetizers",
+  "description": "آغازگرهایی سبک از سفرهٔ ایرانی؛ برای بیدار کردن اشتها پیش از غذای اصلی.",
+  "order": 1,
+  "visible": true
+}

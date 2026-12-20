@@ -1,0 +1,26 @@
+{
+  "name": "شربت زعفران",
+  "slug": "sharbat-zaferan",
+  "category": "drinks",
+  "description": "شربت زعفران و هل با آبلیمو و گلاب؛ زرد، معطر و خنک.",
+  "fullDescription": "شربت زعفران با دم‌کردهٔ زعفران، شکر، هل، گلاب و کمی آبلیمو تهیه می‌شود. آن را سرد و با یخ سرو می‌کنیم؛ نوشیدنی‌ای خوش‌رنگ که عطر زعفران را به‌خوبی نشان می‌دهد.",
+  "price": 125000,
+  "image": "/assets/images/foods/sharbat-zaferan-1200.webp",
+  "ingredients": [
+    "زعفران",
+    "شکر",
+    "هل",
+    "گلاب",
+    "آبلیمو",
+    "آب",
+    "یخ"
+  ],
+  "badge": "",
+  "available": true,
+  "featured": false,
+  "order": 2,
+  "dietary": [
+    "گیاهی",
+    "بدون گلوتن"
+  ]
+}

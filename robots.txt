@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lasthope2007.github.io/test6menu/sitemap.xml

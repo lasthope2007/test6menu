@@ -1,0 +1,8 @@
+{
+  "name": "غذاهای محلی",
+  "nameEn": "Regional Specialties",
+  "slug": "regional",
+  "description": "طعم‌های شهرهای ایران؛ از سواحل جنوب تا دامنه‌های تبریز.",
+  "order": 6,
+  "visible": true
+}

@@ -1,0 +1,16 @@
+# Build output
+dist/
+
+# Local scratch and tooling
+.tmp/
+node_modules/
+*.log
+
+# Environment and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
